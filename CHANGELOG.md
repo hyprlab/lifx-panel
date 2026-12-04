@@ -1,5 +1,8 @@
 # Changelog
 
+## 2.0.1 — 2026-12-04
+- Installs of `io.github.hyprlab.Luxel` are now moved to `co.hyprlab.Luxel` by `flatpak update`, with their settings. The desktop file names the old one in `X-Flatpak-RenamedFrom`, so a launcher pinned to the dash stays pinned after the move, and the metainfo lists the old ID under `<replaces>` and `<provides>`, so app stores treat both IDs as one app.
+
 ## 2.0.0 — 2026-12-04
 - The app ID is now `co.hyprlab.Luxel`, in line with the other Hyprlab apps. An install of `io.github.hyprlab.Luxel` does not update to it: install Luxel again from luxel.hyprlab.co. Settings are kept per app ID, so the old ones stay in `~/.var/app/io.github.hyprlab.Luxel/config/luxel/` and can be copied to `~/.var/app/co.hyprlab.Luxel/config/luxel/`.
 - New app icon, redrawn to the GNOME icon guidelines: the violet slab and X, with the X filled by a full-spectrum gradient. Adds a scalable SVG, sizes from 16 to 512 px, and a symbolic icon of the X in place of the light bulb.

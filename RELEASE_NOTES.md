@@ -1,6 +1,13 @@
 # Luxel
 
-## What's new in 2.0.0
+## What's new in 2.0.1
+
+### Fixes:
+
+- a pinned launcher lost when moving from io.github.hyprlab.Luxel
+- app stores listing the old and new app IDs as two apps
+
+## In 2.0.0
 
 ### New features:
 

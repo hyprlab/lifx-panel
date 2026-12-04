@@ -39,6 +39,11 @@
     <control>touch</control>
   </supports>
   <releases>
+    <release version="2.0.1" date="2026-12-04">
+      <description>
+        <p>Installs moved from io.github.hyprlab.Luxel keep their pinned launcher, and app stores treat the old and new app IDs as one app.</p>
+      </description>
+    </release>
     <release version="2.0.0" date="2026-12-04">
       <description>
         <p>New app icon. The app ID is now co.hyprlab.Luxel: install Luxel again from luxel.hyprlab.co to keep getting updates.</p>
