@@ -41,8 +41,15 @@ flatpak build-commit-from --src-repo="$WORK/repo-aarch64" --gpg-sign="$KEY" \
     repo "app/$APP_ID/aarch64/$BRANCH"
 flatpak build-update-repo --gpg-sign="$KEY" repo
 mkdir -p temp/release packaging/out
+# The bundle names the repository and carries its key, so an install from
+# the file updates from luxel.hyprlab.co. The key is taken from the
+# .flatpakrepo the site serves, which always has the one the repository is
+# signed with.
+curl -fsS https://luxel.hyprlab.co/flatpak/luxel.flatpakrepo \
+    | sed -n 's/^GPGKey=//p' | base64 -d > "$WORK/luxel.gpg"
 flatpak build-bundle --arch=aarch64 \
     --runtime-repo=https://dl.flathub.org/repo/flathub.flatpakrepo \
+    --repo-url=https://luxel.hyprlab.co/flatpak --gpg-keys="$WORK/luxel.gpg" \
     repo "temp/release/Luxel-$VERSION-aarch64.flatpak" "$APP_ID" "$BRANCH"
 
 echo "==> Packages"
