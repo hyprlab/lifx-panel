@@ -1,0 +1,8 @@
+[luxel]
+name=Luxel
+baseurl=https://luxel.hyprlab.co/rpm/stable/
+enabled=1
+gpgcheck=1
+repo_gpgcheck=1
+gpgkey=https://luxel.hyprlab.co/rpm/luxel.asc
+metadata_expire=1d

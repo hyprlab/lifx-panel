@@ -114,6 +114,31 @@ dependencies in `Cargo.toml`, regenerate the list with:
 ./build-aux/regenerate-cargo-sources.sh
 ```
 
+### RPM, Debian package and AppImage
+
+Requires podman. Each package is built in a container of the oldest
+distribution it supports, so the host's own libraries never leak in:
+
+```sh
+tools/build-packages.sh             # all three
+tools/build-packages.sh rpm         # or one of rpm, deb, appimage
+```
+
+The results land in `packaging/out/`:
+
+| Package | Built on | Runs on |
+| --- | --- | --- |
+| `luxel-<version>-1.fc44.x86_64.rpm` | Fedora 44 | Fedora 44 and later |
+| `luxel_<version>-1_amd64.deb` | Ubuntu 24.04 | Ubuntu 24.04 and later, Linux Mint 22, Debian 13 |
+| `Luxel-x86_64.AppImage` | Arch | any x86_64 distribution; it carries its own GTK and libadwaita |
+
+The RPM and the Debian package add the luxel.hyprlab.co repository
+(`/etc/yum.repos.d/luxel.repo`, `/etc/apt/sources.list.d/luxel.sources`), so
+they update with the rest of the system. The AppImage updates in place
+through Gear Lever or AppImageUpdate.
+
+Outside the Flatpak, settings are kept in `~/.config/luxel/`.
+
 ## Sandbox permissions
 
 - `--share=network`: required both for LAN UDP discovery/control and for the
