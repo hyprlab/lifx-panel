@@ -33,6 +33,11 @@
     <control>touch</control>
   </supports>
   <releases>
+    <release version="2.0.0" date="2026-12-04">
+      <description>
+        <p>New app icon. The app ID is now co.hyprlab.Luxel: install Luxel again from luxel.hyprlab.co to keep getting updates.</p>
+      </description>
+    </release>
     <release version="1.2.3" date="2026-10-19">
       <description>
         <p>SmartLife plugs that get a new IP address from DHCP are found again automatically, including plugs on another subnet.</p>

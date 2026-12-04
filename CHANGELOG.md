@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.0.0 — 2026-12-04
+- The app ID is now `co.hyprlab.Luxel`, in line with the other Hyprlab apps. An install of `io.github.hyprlab.Luxel` does not update to it: install Luxel again from luxel.hyprlab.co. Settings are kept per app ID, so the old ones stay in `~/.var/app/io.github.hyprlab.Luxel/config/luxel/` and can be copied to `~/.var/app/co.hyprlab.Luxel/config/luxel/`.
+- New app icon, redrawn to the GNOME icon guidelines: the violet slab and X, with the X filled by a full-spectrum gradient. Adds a scalable SVG, sizes from 16 to 512 px, and a symbolic icon of the X in place of the light bulb.
+- The About window renders the release notes' group headings.
+
 ## 1.2.3 — 2026-10-19
 - SmartLife plugs that get a new address from DHCP are found again automatically. After three failed connects in a row, Luxel scans the /24 around the configured address in the background, identifies the plug by its local key, saves the new address and reconnects. This covers plugs on another subnet, whose UDP broadcasts never arrive.
 

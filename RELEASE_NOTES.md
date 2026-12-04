@@ -1,6 +1,13 @@
 # Luxel
 
-## What's new in 1.2.3
+## What's new in 2.0.0
+
+### New features:
+
+- New app icon
+- App ID is now co.hyprlab.Luxel
+
+## In 1.2.3
 - SmartLife plugs that get a new IP address from the router are found again on their own, including plugs on another subnet. Luxel saves the new address and reconnects without a manual rescan.
 
 ## In 1.2.2
