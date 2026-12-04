@@ -68,5 +68,5 @@ app, so its public interface is what users and their data depend on:
 
 Each release gets a section in [CHANGELOG.md](../CHANGELOG.md) (the detail)
 and in [RELEASE_NOTES.md](../RELEASE_NOTES.md) (the overview the About window
-shows). The Releases page and the tags keep the newest release of each minor
-version.
+shows). [RELEASING.md](RELEASING.md) has the shape of the release notes, how a
+release page is built, and which tags stay.
