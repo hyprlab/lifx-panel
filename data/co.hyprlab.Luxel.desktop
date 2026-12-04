@@ -2,7 +2,7 @@
 Name=Luxel
 Comment=Control LIFX smart bulbs and SmartLife devices from your desktop
 Exec=luxel
-Icon=io.github.hyprlab.Luxel
+Icon=co.hyprlab.Luxel
 Terminal=false
 Type=Application
 Categories=Utility;GTK;GNOME;

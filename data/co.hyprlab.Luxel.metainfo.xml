@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <component type="desktop-application">
-  <id>io.github.hyprlab.Luxel</id>
+  <id>co.hyprlab.Luxel</id>
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>AGPL-3.0-or-later</project_license>
   <name>Luxel</name>
@@ -18,8 +18,8 @@
       remotely when local discovery is unavailable.
     </p>
   </description>
-  <launchable type="desktop-id">io.github.hyprlab.Luxel.desktop</launchable>
-  <developer id="io.github.hyprlab">
+  <launchable type="desktop-id">co.hyprlab.Luxel.desktop</launchable>
+  <developer id="co.hyprlab">
     <name>Hyprlab</name>
   </developer>
   <url type="homepage">https://luxel.hyprlab.co</url>

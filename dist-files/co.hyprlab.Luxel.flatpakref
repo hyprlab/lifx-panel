@@ -1,6 +1,6 @@
 [Flatpak Ref]
 Title=Luxel
-Name=io.github.hyprlab.Luxel
+Name=co.hyprlab.Luxel
 Branch=stable
 Url=https://luxel.hyprlab.co/flatpak
 Homepage=https://luxel.hyprlab.co

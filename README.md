@@ -103,8 +103,8 @@ Then build and install:
 
 ```sh
 flatpak-builder --user --install --force-clean build \
-    build-aux/io.github.hyprlab.Luxel.json
-flatpak run io.github.hyprlab.Luxel
+    build-aux/co.hyprlab.Luxel.json
+flatpak run co.hyprlab.Luxel
 ```
 
 The flatpak builds offline from vendored crate sources. After changing
@@ -122,7 +122,7 @@ dependencies in `Cargo.toml`, regenerate the list with:
 
 Nothing else: no host filesystem access. The cloud token is stored in the
 app's sandboxed config directory
-(`~/.var/app/io.github.hyprlab.Luxel/config/luxel/config.json`).
+(`~/.var/app/co.hyprlab.Luxel/config/luxel/config.json`).
 
 ## Architecture
 

@@ -189,8 +189,8 @@ pub fn activate(app: &adw::Application) {
             include_bytes!("../../data/icons/info-outline-symbolic.svg"),
         ),
         (
-            "io.github.hyprlab.Luxel.png",
-            include_bytes!("../../data/icons/io.github.hyprlab.Luxel-256.png"),
+            "co.hyprlab.Luxel.png",
+            include_bytes!("../../data/icons/hicolor/256x256/apps/co.hyprlab.Luxel.png"),
         ),
     ];
     for (name, bytes) in bundled {
