@@ -8,3 +8,4 @@ Type=Application
 Categories=Utility;GTK;GNOME;
 Keywords=lifx;light;bulb;lamp;smart;home;
 StartupNotify=true
+X-Flatpak-RenamedFrom=io.github.hyprlab.Luxel.desktop;

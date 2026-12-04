@@ -19,6 +19,12 @@
     </p>
   </description>
   <launchable type="desktop-id">co.hyprlab.Luxel.desktop</launchable>
+  <replaces>
+    <id>io.github.hyprlab.Luxel</id>
+  </replaces>
+  <provides>
+    <id>io.github.hyprlab.Luxel</id>
+  </provides>
   <developer id="co.hyprlab">
     <name>Hyprlab</name>
   </developer>
