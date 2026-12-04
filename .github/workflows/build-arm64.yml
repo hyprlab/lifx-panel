@@ -1,0 +1,105 @@
+name: Build aarch64
+run-name: aarch64 ${{ inputs.ref || github.ref_name }}
+
+# Luxel is released from an x86_64 machine, so the ARM64 builds are made here,
+# natively, on GitHub's arm64 runners: emulating them through qemu takes
+# hours. The same recipes as on the maintainer's machine: the Flatpak manifest
+# and tools/build-packages.sh.
+#
+# Nothing is published from here, and nothing is signed. The Flatpak comes out
+# as a plain OSTree repo; tools/import-arm64.sh re-commits it under the
+# project's key on the maintainer's machine, so the key never leaves it, and
+# collects the RPM, the Debian package and the AppImage beside it.
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: 'Tag, branch or SHA to build'
+        required: false
+        default: 'main'
+
+permissions:
+  contents: read
+
+jobs:
+  flatpak:
+    name: Flatpak
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.inputs.ref || github.ref }}
+
+      - name: Install flatpak-builder
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq flatpak flatpak-builder
+
+      - name: Install the GNOME SDK and the Rust extension
+        run: |
+          flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+          # Flathub's CDN now and then lists an object it cannot serve yet:
+          # pull plain objects rather than deltas, and try again.
+          for attempt in 1 2 3; do
+            flatpak install --user -y --noninteractive --no-static-deltas flathub \
+              org.gnome.Platform//50 org.gnome.Sdk//50 \
+              org.freedesktop.Sdk.Extension.rust-stable//25.08 && exit 0
+            sleep 30
+          done
+          exit 1
+
+      - name: Build
+        run: |
+          flatpak-builder --user --force-clean --disable-rofiles-fuse \
+            --repo=repo-aarch64 build build-aux/co.hyprlab.Luxel.json
+          ostree --repo=repo-aarch64 refs
+          tar czf luxel-aarch64-repo.tar.gz repo-aarch64
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: luxel-aarch64-flatpak
+          path: luxel-aarch64-repo.tar.gz
+          retention-days: 30
+          if-no-files-found: error
+
+  packages:
+    name: ${{ matrix.format }}
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        format: [rpm, deb, appimage]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.inputs.ref || github.ref }}
+
+      - name: Build
+        run: tools/build-packages.sh ${{ matrix.format }}
+
+      - name: Check the result is aarch64
+        run: |
+          cd packaging/out
+          case "${{ matrix.format }}" in
+            rpm)      f="$(ls luxel-*.aarch64.rpm)" ;;
+            deb)      f="$(ls luxel_*_arm64.deb)" ;;
+            appimage) f=Luxel-aarch64.AppImage
+                      grep -qx X-AppImage-Arch=aarch64 appinfo ;;
+          esac
+          file "$f"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: luxel-aarch64-${{ matrix.format }}
+          path: |
+            packaging/out/*.rpm
+            packaging/out/*.deb
+            packaging/out/*.AppImage
+          retention-days: 30
+          if-no-files-found: error

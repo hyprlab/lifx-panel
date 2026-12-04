@@ -8,9 +8,12 @@
 #   tools/build-packages.sh appimage    # any distribution
 #
 # Output lands in packaging/out/:
-#   luxel-<ver>-1.fc44.x86_64.rpm
-#   luxel_<ver>-1_amd64.deb
-#   Luxel-x86_64.AppImage
+#   luxel-<ver>-1.fc44.<arch>.rpm
+#   luxel_<ver>-1_<arch>.deb
+#   Luxel-<arch>.AppImage
+#
+# Each is built for the machine's own architecture: x86_64 here, aarch64 on
+# GitHub's arm64 runners (.github/workflows/build-arm64.yml).
 #
 # Each package is built in a podman container of the oldest distribution it
 # is meant to run on, since a binary links against the C library and GTK of
@@ -49,11 +52,11 @@ in_container() {
     local what="$1" image="$2"
     local out="$ROOT/packaging/out"
     mkdir -p "$out"
-    echo "==> Building the $what in $image (podman)"
+    echo "==> Building the $what in $image ($ENGINE)"
     # `label=disable`: SELinux would otherwise deny the container the
     # repository rather than relabel it, and relabelling a working tree for
     # one build is not worth it.
-    podman run --rm \
+    "$ENGINE" run --rm \
         --security-opt label=disable \
         -e LUXEL_PKG_CONTAINER=1 \
         -v "$ROOT":/src:ro \
@@ -73,7 +76,10 @@ in_container() {
 }
 
 if [ -z "${LUXEL_PKG_CONTAINER:-}" ]; then
-    command -v podman >/dev/null || { echo "podman is needed to build the packages" >&2; exit 1; }
+    # podman on the maintainer's machine; docker on a CI runner that has no
+    # podman.
+    ENGINE="${LUXEL_CONTAINER_ENGINE:-$(command -v podman || command -v docker || true)}"
+    [ -n "$ENGINE" ] || { echo "podman or docker is needed to build the packages" >&2; exit 1; }
     case "${1:-all}" in
         rpm)      in_container rpm "$RPM_IMAGE" ;;
         deb)      in_container deb "$DEB_IMAGE" ;;

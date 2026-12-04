@@ -128,9 +128,15 @@ The results land in `packaging/out/`:
 
 | Package | Built on | Runs on |
 | --- | --- | --- |
-| `luxel-<version>-1.fc44.x86_64.rpm` | Fedora 44 | Fedora 44 and later |
-| `luxel_<version>-1_amd64.deb` | Ubuntu 24.04 | Ubuntu 24.04 and later, Linux Mint 22, Debian 13 |
-| `Luxel-x86_64.AppImage` | Arch | any x86_64 distribution; it carries its own GTK and libadwaita |
+| `luxel-<version>-1.fc44.<arch>.rpm` | Fedora 44 | Fedora 44 and later |
+| `luxel_<version>-1_<arch>.deb` | Ubuntu 24.04 | Ubuntu 24.04 and later, Linux Mint 22, Debian 13 |
+| `Luxel-<arch>.AppImage` | Arch | any distribution; it carries its own GTK and libadwaita |
+
+Each is built for the machine's own architecture. The ARM64 builds, the
+Flatpak included, are made on GitHub's arm64 runners by
+`.github/workflows/build-arm64.yml` on every tag, and
+`tools/import-arm64.sh` signs the Flatpak into `repo/` and collects the
+packages.
 
 The RPM and the Debian package add the luxel.hyprlab.co repository
 (`/etc/yum.repos.d/luxel.repo`, `/etc/apt/sources.list.d/luxel.sources`), so
