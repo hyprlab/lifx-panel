@@ -2680,7 +2680,11 @@ fn md_to_pango(md: &str) -> String {
     let mut out = String::new();
     for raw in md.lines() {
         let line = raw.trim_end();
-        let rendered = if let Some(rest) = line.strip_prefix("## ") {
+        // Release notes group their items under "### New features:" and
+        // "### Fixes:" (docs/RELEASING.md); left unmatched they show as raw ###.
+        let rendered = if let Some(rest) = line.strip_prefix("### ") {
+            format!("<i>{}</i>", glib::markup_escape_text(rest))
+        } else if let Some(rest) = line.strip_prefix("## ") {
             format!("<b>{}</b>", glib::markup_escape_text(rest))
         } else if let Some(rest) = line.strip_prefix("# ") {
             format!("<big><b>{}</b></big>", glib::markup_escape_text(rest))
